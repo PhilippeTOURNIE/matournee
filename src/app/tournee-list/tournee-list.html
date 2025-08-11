@@ -1,0 +1,27 @@
+<section class="flex flex-col  gap-2  m-2 border-2 p-2 rounded-md" >
+    <div class="flex flex-row ">
+        <p class="flex-auto text-2xl ">Liste des points de passage</p>
+        <div class="justify-end pr-2 flex flex-row  gap-2">
+            <button matButton="elevated" (click)="showSearchAddress()" >Ajouter une adresse</button>
+            <button matButton="elevated"  (click)="reset()" >Reset</button>
+        </div>
+    </div>
+    <mat-form-field>
+    <mat-label>Adresse de départ</mat-label>
+    <mat-select [(value)]="addressStart">
+        @for(item of this.addressList();track item.label){
+            <mat-option [value]="item">{{item.label}}</mat-option>
+        }    
+    </mat-select>
+    </mat-form-field>
+    <mat-grid-list cols="4" rowHeight="3:1">
+        <mat-grid-tile colspan="3"><mat-grid-tile-header>Adresse</mat-grid-tile-header></mat-grid-tile>
+        <mat-grid-tile><mat-grid-tile-header>Supprimer</mat-grid-tile-header></mat-grid-tile>
+
+        @for (item of this.addressList(); track item.label) {
+            <mat-grid-tile [colspan]="3" >{{item.label}}</mat-grid-tile>
+            <mat-grid-tile ><button matButton   (click)="deleteAddress($index)"><mat-icon>delete</mat-icon> </button></mat-grid-tile>
+        }
+    </mat-grid-list>
+    <button matButton="elevated" [disabled]="this.addressStart==null || this.addressList().length<2" (click)="calculate()" >Calculer</button>
+</section>

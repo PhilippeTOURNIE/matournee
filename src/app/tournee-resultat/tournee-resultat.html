@@ -1,0 +1,17 @@
+<section class="flex flex-col  gap-2 m-2" >
+    <div class="flex flex-row border-2 bg-blue-200 p-2 rounded-md">
+        <p class="flex-auto text-2xl">Voici l'ordre des points de passage conseiller</p>
+        <a class="mt-2 italic" href="https://project-osrm.org/">project-osrm.org</a>
+    </div>  
+    <p class="text-justify">Trip service, Le plugin trip résout le problème du voyageur de commerce à l'aide d'une heuristique gloutonne (algorithme d'insertion la plus éloignée) pour 10 points de passage ou plus, et utilise la force brute pour moins de 10 points de passage. Le chemin renvoyé n'est pas nécessairement le plus rapide. Le problème du voyageur de commerce étant NP-difficile, il ne renvoie qu'une approximation. Notez que toutes les coordonnées saisies doivent être connectées pour que le service trip fonctionne.</p>
+    <mat-grid-list cols="4" rowHeight="3:1">
+            <mat-grid-tile  ><mat-grid-tile-header>Ordre</mat-grid-tile-header></mat-grid-tile>
+            <mat-grid-tile colspan="3"><mat-grid-tile-header  >Adresse</mat-grid-tile-header></mat-grid-tile>
+
+            @for (item of this.addressSorted(); track item.label) {
+                <mat-grid-tile class="bg-blue-200">{{item.order}}</mat-grid-tile>
+                <mat-grid-tile class="bg-blue-200" colspan="3" >{{item.label}}</mat-grid-tile>
+            }
+    </mat-grid-list>
+    
+</section>

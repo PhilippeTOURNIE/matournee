@@ -57,3 +57,15 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## install Tailwind
+cd projet 
+npm install tailwindcss @tailwindcss/postcss postcss --force
+
+## install Angular Material
+ng add @angular/material
+
+## Format code
+https://www.robododd.com/setting-up-prettier-and-eslint-in-your-angular-project/
+
+npm install eslint prettier angular-eslint prettier-eslint typescript-eslint eslint-config-prettier eslint-plugin-prettier  --save-dev

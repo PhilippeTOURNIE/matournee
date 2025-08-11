@@ -1,0 +1,38 @@
+<section class="m-2 border-2 p-2 rounded-md flex flex-col  gap-2" >
+<div class="flex-grow: 1" >
+        <form [formGroup]="addressForm"  (submit)="onSubmit($event)" class="flex flex-col  gap-2">
+            <div class="flex flex-row">
+              <p class="text-2xl flex-auto">Rechercher une adresse</p>
+              <button class="justify-end cursor-pointer" (click)="hideSearch()"><mat-icon>close</mat-icon></button>
+            </div>
+            <mat-form-field >
+                <mat-label>Addresse</mat-label>
+                <textarea matInput type="text" formControlName="address" placeholder="Ex. 10 avenue de Strasbourg 31000 Toulouse"></textarea>
+                @if (this.addressForm.controls['address'].value) {
+                 <button matSuffix matIconButton aria-label="Clear" (click)="clearSearch()">
+                   <mat-icon>close</mat-icon>
+                  </button>
+                }
+                @if (addressForm.controls['address'].invalid && addressForm.controls['address'].dirty ) {
+                    <mat-error>adresse requises !</mat-error>
+                }
+            </mat-form-field>
+            
+            <button matButton="elevated" type="submit" [disabled]="addressForm.invalid"   >Rechercher</button>
+        </form>
+</div>
+<div class="flex-grow: 1 flex flex-col gap-4">
+@if (this.addressListFound().length>0){
+
+  <mat-selection-list  [multiple]="false" [(ngModel)]="addressSelected" (ngModelChange)="setAddress($event)">
+ @for (item of this.addressListFound(); track item.label) {
+      <mat-list-option [value]="item" >{{item.label}}</mat-list-option>
+    }
+</mat-selection-list>
+
+    
+<button   matButton="elevated" (click)="addAddress()" [disabled]="addressSelected===null" >Ajouter l'adresse à la liste</button>
+}
+</div>
+</section>
+    
